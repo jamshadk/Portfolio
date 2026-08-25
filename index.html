@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jamshad K | Python Full Stack Developer</title>
+
+    <meta
+        name="description"
+        content="Jamshad K - BCA Graduate and Python Full Stack Developer specializing in Python, Django, React.js and modern web development."
+    >
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ["Inter", "sans-serif"],
+                        space: ["Space Grotesk", "sans-serif"]
+                    },
+
+                    animation: {
+                        float: "float 5s ease-in-out infinite",
+                        pulseSlow: "pulseSlow 3s ease-in-out infinite"
+                    },
+
+                    keyframes: {
+                        float: {
+                            "0%, 100%": {
+                                transform: "translateY(0)"
+                            },
+                            "50%": {
+                                transform: "translateY(-15px)"
+                            }
+                        },
+
+                        pulseSlow: {
+                            "0%, 100%": {
+                                opacity: "0.4"
+                            },
+                            "50%": {
+                                opacity: "1"
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #050816;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-space {
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+        }
+
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        .glow-blue {
+            background: #2563eb;
+        }
+
+        .glow-purple {
+            background: #9333ea;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .glass-hover {
+            transition: 0.35s ease;
+        }
+
+        .glass-hover:hover {
+            transform: translateY(-8px);
+            border-color: rgba(96,165,250,0.35);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #60a5fa,
+                #a78bfa,
+                #22d3ee
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .primary-btn {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            transition: 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(37,99,235,0.35);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-fill {
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: #60a5fa;
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .project-preview {
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(59,130,246,0.3),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(139,92,246,0.3),
+                    transparent 30%
+                ),
+                #0f172a;
+        }
+
+        .perfume-preview {
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(245,158,11,0.28),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(251,191,36,0.18),
+                    transparent 35%
+                ),
+                #120e09;
+        }
+
+        .perfume-bottle {
+            position: relative;
+            width: 70px;
+            height: 105px;
+            margin: auto;
+            border-radius: 12px 12px 18px 18px;
+            background: linear-gradient(
+                135deg,
+                #f8d477,
+                #a16207
+            );
+            box-shadow:
+                0 15px 35px rgba(245,158,11,0.25);
+        }
+
+        .perfume-bottle::before {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 18px;
+            top: -18px;
+            left: 20px;
+            border-radius: 5px 5px 2px 2px;
+            background: #d4a72c;
+        }
+
+        .perfume-bottle::after {
+            content: "LUXÉ";
+            position: absolute;
+            left: 50%;
+            top: 48%;
+            transform: translate(-50%, -50%);
+            color: #fff7d6;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 11px;
+            top: 25px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(
+                #3b82f6,
+                #7c3aed,
+                transparent
+            );
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: #60a5fa;
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .tech {
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #94a3b8;
+            font-size: 13px;
+            transition: 0.3s ease;
+        }
+
+        .tech:hover {
+            color: white;
+            border-color: rgba(96,165,250,0.4);
+            transform: translateY(-2px);
+        }
+
+        .project-tag {
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(59,130,246,0.08);
+            color: #93c5fd;
+            font-size: 12px;
+            border: 1px solid rgba(59,130,246,0.12);
+        }
+
+        .mobile-link {
+            color: #cbd5e1;
+            font-size: 15px;
+            transition: 0.2s ease;
+        }
+
+        .mobile-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+
+            .hero-title {
+                font-size: 3rem;
+                line-height: 1.05;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="grid-bg">
+
+    <!-- Background Glows -->
+
+    <div class="glow glow-blue top-20 left-0"></div>
+    <div class="glow glow-purple top-[600px] right-0"></div>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="fixed top-0 left-0 right-0 z-50">
+
+        <nav class="glass">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="h-20 flex items-center justify-between">
+
+                    <a
+                        href="#home"
+                        class="font-space text-2xl font-bold tracking-tight"
+                    >
+                        Jamshad<span class="gradient-text">.</span>
+                    </a>
+
+                    <div class="hidden md:flex items-center gap-8">
+
+                        <a href="#home"
+                           class="nav-link text-sm text-slate-300 hover:text-white">
+                            Home
+                        </a>
+
+                        <a href="#about"
+                           class="nav-link text-sm text-slate-300 hover:text-white">
+                            About
+                        </a>
+
+                        <a href="#skills"
+                           class="nav-link text-sm text-slate-300 hover:text-white">
+                            Skills
+                        </a>
+
+                        <a href="#projects"
+                           class="nav-link text-sm text-slate-300 hover:text-white">
+                            Projects
+                        </a>
+
+                        <a href="#contact"
+                           class="nav-link text-sm text-slate-300 hover:text-white">
+                            Contact
+                        </a>
+
+                    </div>
+
+                    <a
+                        href="#contact"
+                        class="hidden md:inline-flex px-5 py-2.5 rounded-full primary-btn text-sm font-semibold"
+                    >
+                        Let's Talk
+                    </a>
+
+                    <button
+                        id="menuBtn"
+                        class="md:hidden text-xl"
+                        aria-label="Open menu"
+                    >
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Mobile Menu -->
+
+            <div id="mobileMenu" class="hidden md:hidden px-6 pb-6">
+
+                <div class="glass rounded-2xl p-5 flex flex-col gap-5">
+
+                    <a href="#home" class="mobile-link">Home</a>
+                    <a href="#about" class="mobile-link">About</a>
+                    <a href="#skills" class="mobile-link">Skills</a>
+                    <a href="#projects" class="mobile-link">Projects</a>
+                    <a href="#contact" class="mobile-link">Contact</a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+
+        <!-- ================= HERO ================= -->
+
+        <section
+            id="home"
+            class="min-h-screen flex items-center pt-28 relative"
+        >
+
+            <div class="max-w-7xl mx-auto px-6 w-full">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                    <div class="reveal">
+
+                        <div
+                            class="inline-flex items-center gap-3 glass px-4 py-2 rounded-full mb-7"
+                        >
+
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+
+                            <span class="text-sm text-slate-300">
+                                Available for opportunities
+                            </span>
+
+                        </div>
+
+                        <p class="text-blue-400 font-semibold mb-4">
+                            Hello, I'm
+                        </p>
+
+                        <h1
+                            class="hero-title font-space text-5xl md:text-7xl font-bold tracking-tight"
+                        >
+                            Jamshad K
+                        </h1>
+
+                        <h2
+                            class="mt-5 text-2xl md:text-3xl font-semibold text-slate-300"
+                        >
+                            <span id="typingText"></span>
+                            <span class="cursor"></span>
+                        </h2>
+
+                        <p class="mt-7 text-slate-400 text-lg leading-8 max-w-xl">
+
+                            I build responsive, scalable and user-focused
+                            web applications using modern frontend and
+                            backend technologies.
+
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 mt-9">
+
+                            <a
+                                href="#projects"
+                                class="primary-btn px-7 py-3.5 rounded-xl font-semibold"
+                            >
+                                View My Work
+                                <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+
+                            <a
+                                href="#contact"
+                                class="glass px-7 py-3.5 rounded-xl font-semibold hover:bg-white/10 transition"
+                            >
+                                Contact Me
+                            </a>
+
+                        </div>
+
+
+                        <!-- Social -->
+
+                        <div class="flex gap-5 mt-9">
+
+                            <a
+                                href="https://github.com/jamshadk"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-slate-400 hover:text-white text-xl transition"
+                                aria-label="GitHub"
+                            >
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+
+                            <a
+                                href="https://www.linkedin.com/in/jamshad-k"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-slate-400 hover:text-blue-400 text-xl transition"
+                                aria-label="LinkedIn"
+                            >
+                                <i class="fa-brands fa-linkedin"></i>
+                            </a>
+
+                            <a
+                                href="mailto:jamshadk2022@gmail.com"
+                                class="text-slate-400 hover:text-blue-400 text-xl transition"
+                                aria-label="Email"
+                            >
+                                <i class="fa-solid fa-envelope"></i>
+                            </a>
+
+                            <a
+                                href="tel:+917012784426"
+                                class="text-slate-400 hover:text-green-400 text-xl transition"
+                                aria-label="Phone"
+                            >
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Developer Card -->
+
+                    <div class="reveal flex justify-center">
+
+                        <div class="relative w-full max-w-lg">
+
+                            <div class="absolute inset-0 bg-blue-600/20 blur-3xl rounded-full"></div>
+
+                            <div class="glass rounded-3xl p-5 relative animate-float">
+
+                                <div class="flex items-center gap-2 mb-5">
+
+                                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+
+                                    <span class="ml-auto text-xs text-slate-500">
+                                        developer.js
+                                    </span>
+
+                                </div>
+
+                                <div
+                                    class="rounded-2xl bg-[#070b16] p-7 font-mono text-sm leading-8 overflow-hidden"
+                                >
+
+                                    <p>
+                                        <span class="text-purple-400">const</span>
+                                        <span class="text-blue-300">developer</span>
+                                        =
+                                        <span class="text-yellow-300">{</span>
+                                    </p>
+
+                                    <p class="pl-6">
+                                        name:
+                                        <span class="text-green-300">
+                                            "Jamshad K"
+                                        </span>,
+                                    </p>
+
+                                    <p class="pl-6">
+                                        role:
+                                        <span class="text-green-300">
+                                            "Python Full Stack Developer"
+                                        </span>,
+                                    </p>
+
+                                    <p class="pl-6">
+                                        skills:
+                                        <span class="text-yellow-300">[</span>
+                                    </p>
+
+                                    <p class="pl-12 text-slate-400">
+                                        "Python", "Django", "React",
+                                    </p>
+
+                                    <p class="pl-12 text-slate-400">
+                                        "JavaScript", "Tailwind", "SQL"
+                                    </p>
+
+                                    <p class="pl-6">
+                                        <span class="text-yellow-300">]</span>
+                                    </p>
+
+                                    <p>
+                                        <span class="text-yellow-300">}</span>;
+                                    </p>
+
+                                    <p class="mt-4 text-green-400">
+                                        // Let's build something great.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div
+                                class="absolute -bottom-6 -left-5 glass rounded-2xl px-5 py-4 hidden sm:block"
+                            >
+
+                                <div class="flex items-center gap-3">
+
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center"
+                                    >
+                                        <i class="fa-solid fa-code text-blue-400"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <p class="text-xs text-slate-500">
+                                            Focus
+                                        </p>
+
+                                        <p class="font-semibold">
+                                            Web Development
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section id="about" class="py-28">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                    <div class="reveal">
+
+                        <p class="text-blue-400 font-semibold mb-3">
+                            ABOUT ME
+                        </p>
+
+                        <h2 class="font-space text-4xl md:text-5xl font-bold">
+
+                            Turning ideas into
+
+                            <span class="gradient-text">
+                                digital experiences.
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+                    <div class="reveal">
+
+                        <p class="text-slate-400 leading-8 text-lg">
+
+                            I'm a BCA graduate and Python Full Stack Developer
+                            passionate about building modern web applications.
+                            I enjoy working across both frontend and backend
+                            technologies and continuously improving my
+                            development skills.
+
+                        </p>
+
+                        <p class="text-slate-400 leading-8 text-lg mt-5">
+
+                            My approach is simple: understand the problem,
+                            build a clean solution, test it carefully, and
+                            continuously improve the user experience.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Stats -->
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-16">
+
+                    <div class="glass glass-hover rounded-2xl p-7 reveal">
+
+                        <p class="text-4xl font-bold gradient-text">
+                            BCA
+                        </p>
+
+                        <p class="text-slate-400 mt-2">
+                            Graduate
+                        </p>
+
+                    </div>
+
+                    <div class="glass glass-hover rounded-2xl p-7 reveal">
+
+                        <p class="text-4xl font-bold gradient-text">
+                            10+
+                        </p>
+
+                        <p class="text-slate-400 mt-2">
+                            Technologies
+                        </p>
+
+                    </div>
+
+                    <div class="glass glass-hover rounded-2xl p-7 reveal">
+
+                        <p class="text-4xl font-bold gradient-text">
+                            4+
+                        </p>
+
+                        <p class="text-slate-400 mt-2">
+                            Projects
+                        </p>
+
+                    </div>
+
+                    <div class="glass glass-hover rounded-2xl p-7 reveal">
+
+                        <p class="text-4xl font-bold gradient-text">
+                            ∞
+                        </p>
+
+                        <p class="text-slate-400 mt-2">
+                            Learning
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SKILLS ================= -->
+
+        <section id="skills" class="py-28">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="text-center reveal">
+
+                    <p class="text-blue-400 font-semibold mb-3">
+                        MY TOOLKIT
+                    </p>
+
+                    <h2 class="font-space text-4xl md:text-5xl font-bold">
+                        Skills & Technologies
+                    </h2>
+
+                    <p class="text-slate-400 mt-5 max-w-2xl mx-auto">
+
+                        Technologies I use to design, develop and deploy
+                        modern web applications.
+
+                    </p>
+
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-16">
+
+                    <!-- Python -->
+
+                    <div class="glass rounded-2xl p-6 reveal">
+
+                        <div class="flex justify-between mb-3">
+
+                            <span class="font-semibold">
+                                Python
+                            </span>
+
+                            <span class="text-slate-400">
+                                90%
+                            </span>
+
+                        </div>
+
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+
+                            <div
+                                class="skill-fill h-full bg-gradient-to-r from-blue-500 to-cyan-400"
+                                data-width="90%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Django -->
+
+                    <div class="glass rounded-2xl p-6 reveal">
+
+                        <div class="flex justify-between mb-3">
+
+                            <span class="font-semibold">
+                                Django
+                            </span>
+
+                            <span class="text-slate-400">
+                                85%
+                            </span>
+
+                        </div>
+
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+
+                            <div
+                                class="skill-fill h-full bg-gradient-to-r from-blue-500 to-cyan-400"
+                                data-width="85%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- React -->
+
+                    <div class="glass rounded-2xl p-6 reveal">
+
+                        <div class="flex justify-between mb-3">
+
+                            <span class="font-semibold">
+                                React.js
+                            </span>
+
+                            <span class="text-slate-400">
+                                75%
+                            </span>
+
+                        </div>
+
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+
+                            <div
+                                class="skill-fill h-full bg-gradient-to-r from-purple-500 to-pink-400"
+                                data-width="75%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- JavaScript -->
+
+                    <div class="glass rounded-2xl p-6 reveal">
+
+                        <div class="flex justify-between mb-3">
+
+                            <span class="font-semibold">
+                                JavaScript
+                            </span>
+
+                            <span class="text-slate-400">
+                                80%
+                            </span>
+
+                        </div>
+
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+
+                            <div
+                                class="skill-fill h-full bg-gradient-to-r from-yellow-400 to-orange-400"
+                                data-width="80%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Tailwind -->
+
+                    <div class="glass rounded-2xl p-6 reveal">
+
+                        <div class="flex justify-between mb-3">
+
+                            <span class="font-semibold">
+                                Tailwind CSS
+                            </span>
+
+                            <span class="text-slate-400">
+                                85%
+                            </span>
+
+                        </div>
+
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+
+                            <div
+                                class="skill-fill h-full bg-gradient-to-r from-cyan-400 to-blue-500"
+                                data-width="85%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SQL -->
+
+                    <div class="glass rounded-2xl p-6 reveal">
+
+                        <div class="flex justify-between mb-3">
+
+                            <span class="font-semibold">
+                                SQL / MySQL
+                            </span>
+
+                            <span class="text-slate-400">
+                                80%
+                            </span>
+
+                        </div>
+
+                        <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+
+                            <div
+                                class="skill-fill h-full bg-gradient-to-r from-green-400 to-emerald-500"
+                                data-width="80%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tech Badges -->
+
+                <div class="flex flex-wrap justify-center gap-3 mt-14 reveal">
+
+                    <span class="tech">HTML5</span>
+                    <span class="tech">CSS3</span>
+                    <span class="tech">Bootstrap</span>
+                    <span class="tech">REST API</span>
+                    <span class="tech">Git</span>
+                    <span class="tech">GitHub</span>
+                    <span class="tech">Django REST Framework</span>
+                    <span class="tech">Responsive Design</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROJECTS ================= -->
+
+        <section id="projects" class="py-28">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div
+                    class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal"
+                >
+
+                    <div>
+
+                        <p class="text-blue-400 font-semibold mb-3">
+                            SELECTED WORK
+                        </p>
+
+                        <h2 class="font-space text-4xl md:text-5xl font-bold">
+                            Featured Projects
+                        </h2>
+
+                    </div>
+
+                    <a
+                        href="https://github.com/jamshadk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blue-400 hover:text-blue-300 font-semibold"
+                    >
+                        View GitHub
+                        <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+
+                </div>
+
+
+                <!-- Project Grid -->
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 mt-14">
+
+
+                    <!-- ================= PROJECT 1 ================= -->
+
+                    <article
+                        class="glass glass-hover rounded-3xl overflow-hidden reveal"
+                    >
+
+                        <div class="project-preview h-52 p-5">
+
+                            <div
+                                class="h-full rounded-2xl bg-slate-950/80 border border-white/10 p-5"
+                            >
+
+                                <div class="flex gap-2 mb-5">
+
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+
+                                </div>
+
+                                <div class="space-y-3">
+
+                                    <div class="h-3 bg-blue-500/40 rounded w-3/4"></div>
+                                    <div class="h-3 bg-slate-700 rounded w-full"></div>
+                                    <div class="h-3 bg-slate-700 rounded w-5/6"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="p-7">
+
+                            <div class="flex justify-between items-start">
+
+                                <h3 class="text-xl font-bold">
+                                    Grocery Shopping
+                                </h3>
+
+                                <i class="fa-solid fa-cart-shopping text-blue-400"></i>
+
+                            </div>
+
+
+                            <p class="text-slate-400 mt-4 leading-7">
+
+                                Full-stack Django shopping application with
+                                product management, CRUD functionality and
+                                Razorpay payment integration.
+
+                            </p>
+
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+
+                                <span class="project-tag">Django</span>
+                                <span class="project-tag">Python</span>
+                                <span class="project-tag">Razorpay</span>
+
+                            </div>
+
+
+                            <!-- GitHub only - Live Demo removed -->
+
+                            <a
+                                href="https://github.com/jamshadk"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-block mt-6 text-blue-400 font-semibold"
+                            >
+                                View Project →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ================= PROJECT 2 ================= -->
+
+                    <article
+                        class="glass glass-hover rounded-3xl overflow-hidden reveal"
+                    >
+
+                        <div class="project-preview h-52 p-5">
+
+                            <div
+                                class="h-full rounded-2xl bg-slate-950/80 border border-white/10 flex items-center justify-center"
+                            >
+
+                                <div class="text-center">
+
+                                    <i
+                                        class="fa-solid fa-car-side text-5xl text-blue-400"
+                                    ></i>
+
+                                    <p class="mt-4 font-semibold">
+                                        LUXDRIVE
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="p-7">
+
+                            <div class="flex justify-between items-start">
+
+                                <h3 class="text-xl font-bold">
+                                    LUXDRIVE
+                                </h3>
+
+                                <i class="fa-solid fa-car text-purple-400"></i>
+
+                            </div>
+
+
+                            <p class="text-slate-400 mt-4 leading-7">
+
+                                Modern responsive car shop website designed
+                                with a clean interface and mobile-first layout.
+
+                            </p>
+
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+
+                                <span class="project-tag">HTML</span>
+                                <span class="project-tag">Tailwind</span>
+                                <span class="project-tag">CSS</span>
+
+                            </div>
+
+
+                            <a
+                                href="https://jamshadk.github.io/LUXDRIVE/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-block mt-6 text-blue-400 font-semibold"
+                            >
+                                Live Demo →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ================= PROJECT 3 ================= -->
+
+                    <article
+                        class="glass glass-hover rounded-3xl overflow-hidden reveal"
+                    >
+
+                        <div class="project-preview h-52 p-5">
+
+                            <div
+                                class="h-full rounded-2xl bg-slate-950/80 border border-white/10 flex items-center justify-center"
+                            >
+
+                                <div class="text-center">
+
+                                    <i
+                                        class="fa-solid fa-leaf text-5xl text-green-400"
+                                    ></i>
+
+                                    <p class="mt-4 font-semibold">
+                                        Gardening & Nature
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="p-7">
+
+                            <div class="flex justify-between items-start">
+
+                                <h3 class="text-xl font-bold">
+                                    Gardening & Nature
+                                </h3>
+
+                                <i class="fa-solid fa-seedling text-green-400"></i>
+
+                            </div>
+
+
+                            <p class="text-slate-400 mt-4 leading-7">
+
+                                Responsive nature-focused website featuring
+                                modern layouts, responsive components and
+                                clean visual design.
+
+                            </p>
+
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+
+                                <span class="project-tag">HTML</span>
+                                <span class="project-tag">Tailwind</span>
+                                <span class="project-tag">JavaScript</span>
+
+                            </div>
+
+
+                            <a
+                                href="https://jamshadk.github.io/gardening-and-nature/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-block mt-6 text-blue-400 font-semibold"
+                            >
+                                Live Demo →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ================= PROJECT 4 ================= -->
+
+                    <article
+                        class="glass glass-hover rounded-3xl overflow-hidden reveal"
+                    >
+
+                        <div class="perfume-preview h-52 p-5">
+
+                            <div
+                                class="h-full rounded-2xl bg-black/50 border border-amber-200/10 flex items-center justify-center"
+                            >
+
+                                <div class="text-center">
+
+                                    <div class="perfume-bottle"></div>
+
+                                    <p
+                                        class="mt-3 font-space font-semibold tracking-[0.25em] text-amber-100"
+                                    >
+                                        LUXÉ PARFUM
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="p-7">
+
+                            <div class="flex justify-between items-start">
+
+                                <h3 class="text-xl font-bold">
+                                    Luxury Perfume
+                                </h3>
+
+                                <i class="fa-solid fa-gem text-amber-300"></i>
+
+                            </div>
+
+
+                            <p class="text-slate-400 mt-4 leading-7">
+
+                                A premium luxury perfume website featuring
+                                elegant product presentation, modern
+                                responsive layouts, smooth interactions and
+                                a sophisticated user interface.
+
+                            </p>
+
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+
+                                <span class="project-tag">HTML5</span>
+                                <span class="project-tag">CSS3</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Tailwind CSS</span>
+
+                            </div>
+
+
+                            <!-- Updated Working Live Demo -->
+
+                            <a
+                                href="https://jamshadk.github.io/Luxurious-Perfume/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-block mt-6 text-blue-400 font-semibold"
+                            >
+                                Live Demo →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= JOURNEY ================= -->
+
+        <section class="py-28">
+
+            <div class="max-w-5xl mx-auto px-6">
+
+                <div class="text-center reveal">
+
+                    <p class="text-blue-400 font-semibold mb-3">
+                        MY JOURNEY
+                    </p>
+
+                    <h2 class="font-space text-4xl md:text-5xl font-bold">
+                        Education & Development
+                    </h2>
+
+                </div>
+
+
+                <div class="relative mt-16">
+
+                    <div class="timeline-line"></div>
+
+
+                    <div class="relative pl-12 pb-14 reveal">
+
+                        <div
+                            class="absolute left-0 top-1 w-6 h-6 rounded-full bg-blue-500 border-4 border-[#050816]"
+                        ></div>
+
+                        <p class="text-sm text-blue-400 font-semibold">
+                            2026
+                        </p>
+
+                        <h3 class="text-2xl font-bold mt-2">
+                            Python Full Stack Development
+                        </h3>
+
+                        <p class="text-slate-400 mt-3 leading-7">
+
+                            Completed practical training covering Python,
+                            Django, React.js, databases, REST APIs and
+                            modern frontend development.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="relative pl-12 reveal">
+
+                        <div
+                            class="absolute left-0 top-1 w-6 h-6 rounded-full bg-purple-500 border-4 border-[#050816]"
+                        ></div>
+
+                        <p class="text-sm text-purple-400 font-semibold">
+                            Education
+                        </p>
+
+                        <h3 class="text-2xl font-bold mt-2">
+                            Bachelor of Computer Applications
+                        </h3>
+
+                        <p class="text-slate-400 mt-3 leading-7">
+
+                            Built a strong foundation in programming,
+                            databases, software development and computer
+                            science concepts.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CTA ================= -->
+
+        <section class="py-20">
+
+            <div class="max-w-5xl mx-auto px-6">
+
+                <div
+                    class="glass rounded-3xl p-10 md:p-16 text-center relative overflow-hidden reveal"
+                >
+
+                    <div
+                        class="absolute w-64 h-64 bg-blue-600/20 blur-3xl rounded-full -top-20 -left-20"
+                    ></div>
+
+                    <div class="relative">
+
+                        <p class="text-blue-400 font-semibold mb-4">
+                            HAVE A PROJECT IN MIND?
+                        </p>
+
+                        <h2 class="font-space text-4xl md:text-6xl font-bold">
+
+                            Let's build something
+
+                            <span class="gradient-text">
+                                amazing.
+                            </span>
+
+                        </h2>
+
+                        <p class="text-slate-400 max-w-xl mx-auto mt-6">
+
+                            I'm always interested in learning, collaborating
+                            and working on meaningful software projects.
+
+                        </p>
+
+                        <a
+                            href="mailto:jamshadk2022@gmail.com"
+                            class="inline-flex primary-btn px-8 py-4 rounded-xl font-semibold mt-8"
+                        >
+
+                            Start a Conversation
+
+                            <i class="fa-solid fa-paper-plane ml-2"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section id="contact" class="py-28">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="text-center reveal">
+
+                    <p class="text-blue-400 font-semibold mb-3">
+                        CONTACT
+                    </p>
+
+                    <h2 class="font-space text-4xl md:text-5xl font-bold">
+                        Let's connect
+                    </h2>
+
+                    <p class="text-slate-400 mt-5">
+
+                        Have an opportunity or want to discuss a project?
+                        Feel free to reach out.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Contact Cards -->
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+
+
+                    <!-- Email -->
+
+                    <a
+                        href="mailto:jamshadk2022@gmail.com"
+                        class="glass glass-hover rounded-2xl p-7 text-center reveal"
+                    >
+
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/10 flex items-center justify-center"
+                        >
+
+                            <i
+                                class="fa-solid fa-envelope text-blue-400 text-xl"
+                            ></i>
+
+                        </div>
+
+                        <h3 class="font-semibold mt-5">
+                            Email
+                        </h3>
+
+                        <p class="text-slate-400 text-sm mt-2 break-all">
+                            jamshadk2022@gmail.com
+                        </p>
+
+                    </a>
+
+
+                    <!-- Phone -->
+
+                    <a
+                        href="tel:+917012784426"
+                        class="glass glass-hover rounded-2xl p-7 text-center reveal"
+                    >
+
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-green-500/10 flex items-center justify-center"
+                        >
+
+                            <i
+                                class="fa-solid fa-phone text-green-400 text-xl"
+                            ></i>
+
+                        </div>
+
+                        <h3 class="font-semibold mt-5">
+                            Phone
+                        </h3>
+
+                        <p class="text-slate-400 text-sm mt-2">
+                            +91 70127 84426
+                        </p>
+
+                    </a>
+
+
+                    <!-- LinkedIn -->
+
+                    <a
+                        href="https://www.linkedin.com/in/jamshad-k"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="glass glass-hover rounded-2xl p-7 text-center reveal"
+                    >
+
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-blue-600/10 flex items-center justify-center"
+                        >
+
+                            <i
+                                class="fa-brands fa-linkedin text-blue-400 text-xl"
+                            ></i>
+
+                        </div>
+
+                        <h3 class="font-semibold mt-5">
+                            LinkedIn
+                        </h3>
+
+                        <p class="text-slate-400 text-sm mt-2 break-all">
+                            linkedin.com/in/jamshad-k
+                        </p>
+
+                    </a>
+
+
+                    <!-- GitHub -->
+
+                    <a
+                        href="https://github.com/jamshadk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="glass glass-hover rounded-2xl p-7 text-center reveal"
+                    >
+
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-purple-500/10 flex items-center justify-center"
+                        >
+
+                            <i
+                                class="fa-brands fa-github text-purple-400 text-xl"
+                            ></i>
+
+                        </div>
+
+                        <h3 class="font-semibold mt-5">
+                            GitHub
+                        </h3>
+
+                        <p class="text-slate-400 text-sm mt-2">
+                            github.com/jamshadk
+                        </p>
+
+                    </a>
+
+                </div>
+
+
+                <!-- Languages -->
+
+                <div class="glass rounded-3xl p-8 md:p-10 mt-10 reveal">
+
+                    <div class="text-center">
+
+                        <p class="text-blue-400 font-semibold mb-3">
+                            LANGUAGES
+                        </p>
+
+                        <h3 class="font-space text-2xl md:text-3xl font-bold">
+                            Languages I Speak
+                        </h3>
+
+                    </div>
+
+
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+
+                        <span class="tech">
+                            <i class="fa-solid fa-language mr-2 text-blue-400"></i>
+                            English
+                        </span>
+
+                        <span class="tech">
+                            <i class="fa-solid fa-language mr-2 text-green-400"></i>
+                            Malayalam
+                        </span>
+
+                        <span class="tech">
+                            <i class="fa-solid fa-language mr-2 text-yellow-400"></i>
+                            Hindi
+                        </span>
+
+                        <span class="tech">
+                            <i class="fa-solid fa-language mr-2 text-purple-400"></i>
+                            Tamil
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="border-t border-white/10 py-8">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-center gap-5"
+            >
+
+                <p class="text-slate-500 text-sm">
+
+                    © <span id="year"></span>
+                    Jamshad K. All rights reserved.
+
+                </p>
+
+
+                <div class="flex flex-wrap justify-center gap-5">
+
+                    <a
+                        href="https://github.com/jamshadk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-white transition"
+                    >
+                        GitHub
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/jamshad-k"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-blue-400 transition"
+                    >
+                        LinkedIn
+                    </a>
+
+                    <a
+                        href="tel:+917012784426"
+                        class="text-slate-500 hover:text-green-400 transition"
+                    >
+                        Phone
+                    </a>
+
+                    <a
+                        href="mailto:jamshadk2022@gmail.com"
+                        class="text-slate-500 hover:text-blue-400 transition"
+                    >
+                        Email
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button
+        id="topBtn"
+        class="fixed bottom-6 right-6 w-12 h-12 rounded-full primary-btn hidden items-center justify-center shadow-xl z-40"
+        aria-label="Back to top"
+    >
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* ================= MOBILE MENU ================= */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const mobileMenu =
+            document.getElementById("mobileMenu");
+
+
+        menuBtn.addEventListener("click", () => {
+
+            mobileMenu.classList.toggle("hidden");
+
+            const icon =
+                menuBtn.querySelector("i");
+
+
+            if (mobileMenu.classList.contains("hidden")) {
+
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+
+            } else {
+
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+
+            }
+
+        });
+
+
+        /* Close Mobile Menu */
+
+        document
+            .querySelectorAll(".mobile-link")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    mobileMenu.classList.add("hidden");
+
+                    const icon =
+                        menuBtn.querySelector("i");
+
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+
+                });
+
+            });
+
+
+        /* ================= TYPING EFFECT ================= */
+
+        const typingText =
+            document.getElementById("typingText");
+
+
+        const roles = [
+
+            "Python Full Stack Developer",
+            "Django Developer",
+            "Web Developer",
+            "Frontend Developer"
+
+        ];
+
+
+        let roleIndex = 0;
+        let characterIndex = 0;
+        let deleting = false;
+
+
+        function typeEffect() {
+
+            const currentRole =
+                roles[roleIndex];
+
+
+            if (!deleting) {
+
+                typingText.textContent =
+                    currentRole.substring(
+                        0,
+                        characterIndex + 1
+                    );
+
+                characterIndex++;
+
+
+                if (
+                    characterIndex ===
+                    currentRole.length
+                ) {
+
+                    deleting = true;
+
+                    setTimeout(
+                        typeEffect,
+                        1500
+                    );
+
+                    return;
+
+                }
+
+            } else {
+
+                typingText.textContent =
+                    currentRole.substring(
+                        0,
+                        characterIndex - 1
+                    );
+
+                characterIndex--;
+
+
+                if (characterIndex === 0) {
+
+                    deleting = false;
+
+                    roleIndex++;
+
+
+                    if (
+                        roleIndex >=
+                        roles.length
+                    ) {
+
+                        roleIndex = 0;
+
+                    }
+
+                }
+
+            }
+
+
+            setTimeout(
+                typeEffect,
+                deleting ? 50 : 90
+            );
+
+        }
+
+
+        typeEffect();
+
+
+        /* ================= SCROLL REVEAL ================= */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        const observer =
+            new IntersectionObserver(
+
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("active");
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.12
+                }
+
+            );
+
+
+        revealElements.forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+        /* ================= SKILL BARS ================= */
+
+        const skillBars =
+            document.querySelectorAll(".skill-fill");
+
+
+        const skillObserver =
+            new IntersectionObserver(
+
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            const width =
+                                entry.target.dataset.width;
+
+
+                            entry.target.style.width =
+                                width;
+
+
+                            skillObserver.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.5
+                }
+
+            );
+
+
+        skillBars.forEach(bar => {
+
+            skillObserver.observe(bar);
+
+        });
+
+
+        /* ================= BACK TO TOP ================= */
+
+        const topBtn =
+            document.getElementById("topBtn");
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                if (window.scrollY > 600) {
+
+                    topBtn.classList.remove("hidden");
+                    topBtn.classList.add("flex");
+
+                } else {
+
+                    topBtn.classList.add("hidden");
+                    topBtn.classList.remove("flex");
+
+                }
+
+            }
+        );
+
+
+        topBtn.addEventListener(
+            "click",
+            () => {
+
+                window.scrollTo({
+
+                    top: 0,
+
+                    behavior: "smooth"
+
+                });
+
+            }
+        );
+
+
+        /* ================= CURRENT YEAR ================= */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
